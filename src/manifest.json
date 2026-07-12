@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "xsub — X 视频中文字幕",
+  "version": "0.4.1",
+  "description": "在 x.com 播放英文视频时自动叠加中文字幕（CC 抓取 / ASR 转写 + DeepSeek 翻译）。仅个人学习用途，零遥测。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://*.twimg.com/*",
+    "https://api.deepseek.com/*",
+    "https://dashscope.aliyuncs.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "js": ["src/content/main.ts"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://x.com/*"],
+      "js": ["src/injected/xhr-hook.ts"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "options_page": "src/options/options.html"
+}

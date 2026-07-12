@@ -1,0 +1,36 @@
+{
+  "file_url": "https://xsub.example.test/a/dGVzdA?exp=1&sig=stub",
+  "properties": {
+    "audio_format": "mp4",
+    "channels": [0],
+    "original_sampling_rate": 44100,
+    "original_duration_in_milliseconds": 12000
+  },
+  "transcripts": [
+    {
+      "channel_id": 0,
+      "content_duration_in_milliseconds": 11000,
+      "text": "Hello everyone and welcome back. Today we are going to talk about AI agents. Let's get started.",
+      "sentences": [
+        {
+          "begin_time": 120,
+          "end_time": 3480,
+          "text": "Hello everyone and welcome back.",
+          "words": []
+        },
+        {
+          "begin_time": 3600,
+          "end_time": 8200,
+          "text": "Today we are going to talk about AI agents.",
+          "words": []
+        },
+        {
+          "begin_time": 8900,
+          "end_time": 11000,
+          "text": "Let's get started.",
+          "words": []
+        }
+      ]
+    }
+  ]
+}

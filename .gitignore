@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.local
+.DS_Store
+
+# internal docs (local only)
+CLAUDE.md
+docs/BRIEF.md
+docs/ACCEPTANCE.md

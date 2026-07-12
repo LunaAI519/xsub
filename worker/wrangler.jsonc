@@ -1,0 +1,14 @@
+// xsub 中继 Worker 部署配置。部署：cd worker && npx wrangler deploy
+// Secret（不入仓库）：npx wrangler secret put RELAY_SECRET
+// 自定义域走 routes（workers.dev 大陆不可达，DashScope 取不到）
+{
+  "name": "xsub-relay",
+  "main": "relay.ts",
+  "compatibility_date": "2026-07-01",
+  "routes": [
+    {
+      "pattern": "xsub-relay.example.com",
+      "custom_domain": true
+    }
+  ]
+}
