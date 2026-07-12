@@ -65,6 +65,7 @@ npm install && npm run build
 ## 相关项目
 
 - [video-to-brain](https://github.com/LunaAI519/video-to-brain) — 发视频给 Telegram Bot，AI 自动生成结构化笔记进 Obsidian
+- [motion-skill](https://github.com/LunaAI519/motion-skill) — Claude Code skill：一张参考图生成复古剪贴报风格动画
 - 更多作品见 [imluna.ai](https://imluna.ai)
 
 ## License

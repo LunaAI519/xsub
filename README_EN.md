@@ -65,6 +65,7 @@ About permissions: `optional_host_permissions: ["https://*/*"]` in the manifest 
 ## Related
 
 - [video-to-brain](https://github.com/LunaAI519/video-to-brain) — send a video to a Telegram bot, get structured AI notes in Obsidian
+- [motion-skill](https://github.com/LunaAI519/motion-skill) — Claude Code skill: one reference image to a retro-collage animated video
 - More at [imluna.ai](https://imluna.ai)
 
 ## License
