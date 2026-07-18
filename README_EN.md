@@ -11,7 +11,7 @@ Open-source Chrome extension (Manifest V3): automatically overlays Chinese subti
 - Translation by DeepSeek with full-context awareness — your own API keys, you control the cost
 - Budget guard: daily transcription cap (default ¥2), auto-pauses when exceeded, manual override available
 
-**Status: v0.4.1, stable** (CC capture / file transcription / real-time streaming / budget guard). PRs and issues welcome.
+**Status: v0.4.2, stable** (CC capture / file transcription / real-time streaming / budget guard). PRs and issues welcome.
 
 > **5-minute quick start**: only watching videos that already have **CC captions**? Just install and fill in one DeepSeek API key. The DashScope key and Worker relay are only needed to transcribe videos **without CC** (advanced, see the config table below).
 

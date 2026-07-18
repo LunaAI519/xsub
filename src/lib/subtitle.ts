@@ -88,6 +88,15 @@ export function parseMasterPlaylist(m3u8: string): SubtitleTrack[] {
   return tracks
 }
 
+/**
+ * 只选英语字幕轨；没有英语轨返回 null（转 ASR 路线转写真实语音）。
+ * 绝不能回退到 tracks[0]：非英语轨（中文/日文/X 自动翻译轨）会让 cue.en 变成非英文，
+ * 双语层「中文在上、英文在下」就变成上下两行都是中文。
+ */
+export function pickEnglishTrack(tracks: SubtitleTrack[]): SubtitleTrack | null {
+  return tracks.find((t) => t.lang.toLowerCase().startsWith('en')) ?? null
+}
+
 /** 字幕子清单 → .vtt 分段地址列表（顺序即播放顺序） */
 export function parseMediaPlaylistSegments(m3u8: string): string[] {
   return m3u8

@@ -8,6 +8,7 @@ import {
   parseMasterPlaylist,
   parseMediaPlaylistSegments,
   parseVtt,
+  pickEnglishTrack,
   type Cue,
 } from '../lib/subtitle'
 import { DEEPSEEK_DEFAULTS, parseGlossary, translateBatch, translateCues, type TranslateConfig } from '../lib/translate-deepseek'
@@ -251,7 +252,8 @@ async function tryCcRoute(meta: XVideoMeta, send: Send): Promise<Cue[] | null> {
   send({ type: 'status', message: '抓取字幕轨…' })
   const master = await fetchText(meta.playlistUrl)
   const tracks = parseMasterPlaylist(master)
-  const track = tracks.find((t) => t.lang.toLowerCase().startsWith('en')) ?? tracks[0]
+  // 只认英语轨：非英语轨（含 X 自动翻译轨）会让英文行变成非英文，宁可转 ASR 路线
+  const track = pickEnglishTrack(tracks)
   if (!track) return null
 
   const base = meta.playlistUrl

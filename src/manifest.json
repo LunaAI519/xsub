@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "xsub — X 视频中文字幕",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "在 x.com 播放英文视频时自动叠加中文字幕（CC 抓取 / ASR 转写 + DeepSeek 翻译）。仅个人学习用途，零遥测。",
   "minimum_chrome_version": "111",
   "permissions": ["storage", "declarativeNetRequest"],

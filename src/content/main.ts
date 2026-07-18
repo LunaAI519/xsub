@@ -276,10 +276,12 @@ function attach(video: HTMLVideoElement): void {
       statusShowing = false
       clearAsrBtn()
       cueEl.classList.remove('xsub-status')
-      const zh = cue.zh && cue.zh !== cue.en ? cue.zh : null
-      zhEl!.textContent = zh ?? cue.en
-      enEl!.textContent = zh ? cue.en : ''
-      enEl!.style.display = zh ? '' : 'none'
+      // 防御：en 缺失/非字符串时宁可只显示中文单行，也不能渲染出 "undefined"
+      const zh = typeof cue.zh === 'string' && cue.zh && cue.zh !== cue.en ? cue.zh : null
+      const en = typeof cue.en === 'string' ? cue.en : ''
+      zhEl!.textContent = zh ?? en
+      enEl!.textContent = zh ? en : ''
+      enEl!.style.display = zh && en ? '' : 'none'
       cueEl.style.display = ''
     } else if (!statusShowing) {
       cueEl.style.display = 'none'

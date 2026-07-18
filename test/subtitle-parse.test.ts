@@ -1,7 +1,7 @@
 // m3u8 / VTT 解析测试，跑在真实样本上（AIDevCon 31 分钟视频的字幕轨）。
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { parseMasterPlaylist, parseMediaPlaylistSegments, parseVtt } from '../src/lib/subtitle'
+import { parseMasterPlaylist, parseMediaPlaylistSegments, parseVtt, pickEnglishTrack } from '../src/lib/subtitle'
 
 const fixture = (name: string) =>
   readFileSync(new URL(`fixtures/${name}`, import.meta.url), 'utf-8')
@@ -17,6 +17,32 @@ describe('parseMasterPlaylist（真实主清单）', () => {
 
   it('无字幕轨的清单返回空数组', () => {
     expect(parseMasterPlaylist('#EXTM3U\n#EXT-X-VERSION:6\n')).toEqual([])
+  })
+})
+
+describe('pickEnglishTrack（只认英语轨，不回退 tracks[0]）', () => {
+  it('多轨时选中英语轨', () => {
+    const tracks = [
+      { lang: 'zh-cn', name: '中文', uri: '/zh.m3u8' },
+      { lang: 'en', name: 'English', uri: '/en.m3u8' },
+    ]
+    expect(pickEnglishTrack(tracks)?.uri).toBe('/en.m3u8')
+  })
+
+  it('en-US 等扩展标签也算英语', () => {
+    expect(pickEnglishTrack([{ lang: 'en-US', name: '', uri: '/en.m3u8' }])?.lang).toBe('en-US')
+  })
+
+  it('只有中文/日文轨时返回 null（转 ASR，保证英文行是真实语音）', () => {
+    const tracks = [
+      { lang: 'zh-Hans', name: '中文（自动翻译）', uri: '/zh.m3u8' },
+      { lang: 'ja', name: '日本語', uri: '/ja.m3u8' },
+    ]
+    expect(pickEnglishTrack(tracks)).toBeNull()
+  })
+
+  it('空轨列表返回 null', () => {
+    expect(pickEnglishTrack([])).toBeNull()
   })
 })
 
